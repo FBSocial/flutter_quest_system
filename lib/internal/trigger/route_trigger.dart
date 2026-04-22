@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:quest_system/internal/event_dispatcher.dart';
 import 'package:quest_system/internal/trigger/quest_trigger.dart';
 
 class RouteCondition {
@@ -25,7 +26,9 @@ class RouteCondition {
   }
 }
 
-class RouteTrigger extends QuestTrigger with NavigatorObserver {
+class RouteTrigger extends NavigatorObserver
+    with EventDispatcher<QuestTriggerData>
+    implements QuestTrigger {
   static late RouteTrigger instance = RouteTrigger();
 
   @override
